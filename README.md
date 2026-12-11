@@ -1,13 +1,30 @@
-# Fátima & Henry, invitación de boda
+# Fátima & Henry: wedding invitation (portfolio copy)
 
-Redesign of the original invitation (bodafatimayhenry.online) as an Estudio Plavi portfolio case study.
-Astro 7, GSAP (Flip, SplitText, ScrollTrigger) and Lenis. Static output.
+A faithful copy of the invitation (originally at bodafatimayhenry.online). The
+original source is gone, so `site/` holds the original page, stylesheet and
+script, with the same sections, order, layout, text and animations.
 
-- `npm run dev` – local dev server
-- `npm run build` – static build into `dist/`
-- `node scripts/shots.mjs [url] [outDir]` – Playwright captures of the opening sequence (desktop and phone)
+What differs from the original, and only this:
 
-Copy is verbatim from the original site (`src/data/copy.ts`). Photos are placeholders until the real ones arrive;
-every placeholder is labelled in the UI.
+- **Tailwind is precompiled.** The original ran the Tailwind Play CDN in the
+  browser. `tailwind.config.cjs` holds the exact same config, and
+  `npm run build` compiles it to `site/assets/tailwind.css`.
+- **Demo backend.** The script's Supabase import points to
+  `site/vendor/supabase-demo.js`: RSVPs and song suggestions show the original
+  confirmation (and confetti) but nothing is stored or sent. The private
+  admin page redirects home.
+- **Photo placeholders.** The seven photos the original hotlinked have expired;
+  `site/img/*.svg` stand in until the real ones arrive.
+- **Gift link** points to the registry copy at regalos.estudioplavi.com.
+- **Staging is noindex** (`site/_headers`).
 
-Append `?abierto` to the URL to skip the envelope.
+## Run and deploy
+
+```sh
+npm install
+npm run dev      # builds Tailwind, then wrangler dev
+npm run deploy   # Workers Builds runs build + deploy on push to main
+```
+
+Hosted on Cloudflare Workers at https://boda.estudioplavi.com (staging).
+The earlier Astro redesign is kept on the `redesign-concept` branch.

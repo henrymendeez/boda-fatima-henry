@@ -1,10 +1,10 @@
 {
-  // Static site on Cloudflare Workers (assets only, no Worker code).
+  // Static site on Cloudflare Workers (assets only, no Worker code): faithful copy of the original invitation.
   // Deployed by Workers Builds from main. Staging host until the case study launches.
   "name": "boda-fatima-henry",
   "compatibility_date": "2026-11-01",
   "assets": {
-    "directory": "./dist",
+    "directory": "./site",
   },
   "routes": [{ "pattern": "boda.estudioplavi.com", "custom_domain": true }],
 }
