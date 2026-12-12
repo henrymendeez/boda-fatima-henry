@@ -1,0 +1,280 @@
+/*
+  Polish layer over the original invitation (plan rounds 1 to 4).
+  Restyles only: sections, order, text and layout stay as in the original.
+  Motion uses transform and opacity, and is off with prefers-reduced-motion.
+*/
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --ink-body: rgb(36 34 32 / 0.8);
+  --ink-muted: rgb(36 34 32 / 0.72);
+}
+
+/* ---------- Round 1: readability ---------- */
+
+/* Body copy: 15 to 16 px at weight 400 (was 12 to 14 px Light). */
+.variant main p.font-sans:not(.uppercase),
+.variant main footer p.font-sans:not(.uppercase) {
+  font-size: clamp(0.9375rem, 0.9rem + 0.18vw, 1rem);
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: 0.005em;
+}
+
+/* Small grey text reaches 4.5:1 or better on every background. */
+.variant .text-ebony\/60 { color: var(--ink-muted); }
+.variant .text-ebony\/70,
+.variant .text-ebony\/75 { color: var(--ink-body); }
+
+/* Uppercase micro labels: 11 px minimum. */
+.variant main .text-\[10px\] { font-size: 11px; }
+.variant main .text-\[11px\] { font-size: 12px; }
+.variant main p.font-sans.uppercase.text-xs { line-height: 1.7; }
+
+/* Countdown labels: bigger and darker (was 10 px at 4.21:1). */
+#cuenta-regresiva .grid span.font-sans {
+  font-size: 11px;
+  color: rgb(36 34 32 / 0.78);
+  font-weight: 500;
+}
+
+/* RSVP: 16 px inputs (no zoom on iOS), readable choices, 22 px radios. */
+.variant [data-purpose="rsvp-form"] input[type="text"],
+#song-name-input {
+  font-size: 16px;
+  padding-block: 0.8rem;
+}
+.variant [data-purpose="rsvp-form"] label > span.text-xs { font-size: 15px; }
+.variant [data-purpose="rsvp-form"] input[type="radio"] {
+  width: 22px;
+  height: 22px;
+  border-width: 1.5px;
+  border-color: #b9b2a5;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.variant [data-purpose="rsvp-form"] input[type="radio"]:not(:checked) { background-color: #fffdf9; }
+.variant [data-purpose="rsvp-form"] input[type="radio"]:checked {
+  border-color: #4f5a46;
+  background-size: 120%;
+}
+.variant [data-purpose="rsvp-form"] label:has(input[type="radio"]:checked) {
+  border-color: #4f5a46;
+  background-color: #fbfaf7;
+}
+
+/* Keyboard opening focuses <main>; no outline around the whole page. */
+.variant main[tabindex="-1"]:focus { outline: none; }
+
+/* Hero names: "Fátima" / "& Henry", nothing dangles. Full screen on phones. */
+.hero-names .hero-line { display: block; }
+.hero-names .hero-amp { font-size: 0.72em; padding-inline-end: 0.08em; }
+@media (min-width: 1024px) {
+  #bienvenida .hero-names .hero-line { display: inline; }
+}
+@media (max-width: 639px) {
+  #bienvenida > div:first-child {
+    height: 100svh;
+    min-height: 560px;
+    max-height: 940px;
+  }
+  #bienvenida .hero-names { font-size: clamp(4.25rem, 21vw, 5.5rem); line-height: 1.02; }
+  #bienvenida > div:first-child > .absolute.inset-0.z-20 { padding-block: 3.25rem 2.5rem; }
+}
+.closing-names .hero-line { display: block; }
+@media (min-width: 640px) {
+  .closing-names .hero-line { display: inline; }
+}
+
+/* ---------- Round 3: map on tap ---------- */
+.map-poster {
+  position: relative;
+  display: grid;
+  place-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  height: clamp(190px, 45vw, 260px);
+  margin: 20px 0 22px;
+  border: 1px solid #dcd5c9;
+  border-radius: 15px;
+  color: #4f5a46;
+  cursor: pointer;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 46%, rgb(79 90 70 / 0.1) 0 18%, transparent 19%),
+    repeating-linear-gradient(32deg, transparent 0 22px, rgb(79 90 70 / 0.07) 22px 23px),
+    repeating-linear-gradient(-58deg, transparent 0 34px, rgb(79 90 70 / 0.06) 34px 35px),
+    #ece8df;
+  font: 600 11px/1.4 Montserrat, sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: transform 0.4s var(--ease-out);
+}
+.map-poster:hover { transform: translateY(-2px); }
+.map-poster:focus-visible { outline: 2px solid #4f5a46; outline-offset: 4px; }
+.map-poster svg { width: 34px; height: 34px; }
+.map-poster > span { display: grid; place-items: center; gap: 0.6rem; }
+
+/* ---------- Round 3: RSVP thank-you takes focus ---------- */
+[id^="rsvp-success-message-"]:focus { outline: none; }
+
+/* ---------- Round 4: demo notes ---------- */
+.demo-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0.25rem 0 0;
+  color: rgb(36 34 32 / 0.68);
+  font: 500 11px/1.5 Montserrat, sans-serif;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+.demo-note::before {
+  content: "Demo";
+  padding: 0.15rem 0.5rem;
+  border: 1px solid rgb(79 90 70 / 0.35);
+  border-radius: 999px;
+  color: #4f5a46;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* ---------- Countdown finished state ---------- */
+.countdown-done { display: none; }
+#cuenta-regresiva.is-done .grid { display: none; }
+#cuenta-regresiva.is-done .countdown-done {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  padding-block: 0.25rem;
+}
+.countdown-done__title {
+  font-family: "Pinyon Script", "Great Vibes", cursive;
+  font-size: clamp(2.6rem, 9vw, 3.4rem);
+  line-height: 1.1;
+  color: #4f5a46;
+}
+.countdown-done__date {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 300;
+  font-size: clamp(2.2rem, 8vw, 3rem);
+  line-height: 1;
+  color: #242220;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.countdown-done__date .dot { color: #707b5e; font-size: 0.6em; align-self: center; }
+.roll { display: inline-block; overflow: hidden; vertical-align: bottom; padding-block: 0.08em; }
+.roll > span { display: inline-block; }
+
+/* ---------- Round 2: motion story ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero entrance, played as the envelope fades away. */
+  .has-motion #bienvenida [data-hero-step] {
+    transition:
+      opacity 1s var(--ease-out),
+      transform 1.2s var(--ease-out);
+    transition-delay: calc(var(--step, 0) * 160ms + 250ms);
+  }
+  .has-motion body.invitation-locked:not(.invitation-revealing) #bienvenida [data-hero-step] {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  /* Names "write on": a soft mask sweeps left to right. */
+  .has-motion #bienvenida .hero-names .hero-line,
+  .closing-names.is-armed .hero-line {
+    -webkit-mask-image: linear-gradient(90deg, #000 45%, transparent 55%);
+    mask-image: linear-gradient(90deg, #000 45%, transparent 55%);
+    -webkit-mask-size: 240% 100%;
+    mask-size: 240% 100%;
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+    transition: -webkit-mask-position 1.6s var(--ease-in-out), mask-position 1.6s var(--ease-in-out);
+  }
+  .has-motion #bienvenida .hero-names .hero-line:nth-child(2),
+  .closing-names.is-armed .hero-line:nth-child(2) { transition-delay: 0.55s; }
+  .has-motion body.invitation-locked:not(.invitation-revealing) #bienvenida .hero-names .hero-line,
+  .closing-names.is-armed:not(.is-in) .hero-line {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+  .has-motion #bienvenida .hero-names { transition-delay: 0.35s; }
+  .has-motion #bienvenida > div:first-child > img {
+    transition: transform 2.6s var(--ease-out);
+  }
+  .has-motion body.invitation-locked:not(.invitation-revealing) #bienvenida > div:first-child > img {
+    transform: scale(1.08);
+  }
+
+  /* Scroll reveals: rise and fade in, once, with a short stagger. */
+  .has-motion [data-reveal] {
+    transition:
+      opacity 0.9s var(--ease-out),
+      transform 0.9s var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 80ms);
+  }
+  .has-motion [data-reveal]:not(.is-in) {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+
+  /* El Gran Día: the line between hours draws as each hour arrives. */
+  .has-motion #gran-dia .space-y-10.relative > .flex.items-start:not(:last-child)::after {
+    transform: scaleY(0);
+    transform-origin: top;
+    background: #4f5a46;
+    opacity: 0.55;
+    transition: transform 0.9s var(--ease-in-out) 0.35s;
+  }
+  .has-motion #gran-dia .space-y-10.relative > .flex.items-start.is-in:not(:last-child)::after {
+    transform: scaleY(1);
+  }
+  .has-motion #gran-dia .space-y-10.relative > .flex.items-start > div:first-child {
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s, box-shadow 0.6s;
+  }
+  .has-motion #gran-dia .space-y-10.relative > .flex.items-start:not(.is-in) > div:first-child {
+    transform: scale(0.6);
+  }
+
+  /* Story photos unmask: a paper panel lifts off, the photo settles. */
+  .story-media { position: relative; overflow: hidden; border-radius: 1rem; }
+  .has-motion .story-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: #efe9de;
+    transform-origin: top;
+    transition: transform 1.1s var(--ease-in-out) 0.15s;
+    pointer-events: none;
+  }
+  .has-motion .story-media > img { transition: transform 1.6s var(--ease-out) 0.15s; }
+  .has-motion .is-in .story-media::after,
+  .has-motion .story-media.is-in::after { transform: scaleY(0); }
+  .has-motion [data-reveal]:not(.is-in) .story-media > img { transform: scale(1.12); }
+
+  /* Countdown finished state: numbers roll up into place. */
+  .has-motion .roll > span {
+    transition: transform 0.9s var(--ease-out), opacity 0.9s var(--ease-out);
+    transition-delay: calc(var(--r, 0) * 110ms + 200ms);
+  }
+  .has-motion .countdown-done:not(.is-in) .roll > span {
+    transform: translateY(105%);
+    opacity: 0;
+  }
+  .has-motion .countdown-done__title {
+    transition: opacity 1s var(--ease-out), transform 1s var(--ease-out);
+  }
+  .has-motion .countdown-done:not(.is-in) .countdown-done__title {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+}
+
+/* Olive as small text, and the footer signature, reach 4.5:1. */
+.variant main .text-olive { color: #5c674e; }
+.variant #cierre .text-ebony\/40 { color: rgb(36 34 32 / 0.7); }

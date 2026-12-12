@@ -17,6 +17,13 @@ What differs from the original, and only this:
   `site/img/*.svg` stand in until the real ones arrive.
 - **Gift link** points to the registry copy at regalos.estudioplavi.com.
 - **Staging is noindex** (`site/_headers`).
+- **Polish layer** (2026-12 improvement plan): `site/assets/polish.css` and
+  `site/assets/polish.js` load after the original files and only restyle and
+  animate: readable body copy, 22 px radios, hero names split so nothing
+  dangles, full-screen hero on phones, the countdown's finished state, scroll
+  reveals, the map loading on tap and small "Demo" notes on the forms. The
+  original script is untouched. Delete both files and their two tags in
+  `index.html` to get the faithful copy back.
 
 ## Run and deploy
 
