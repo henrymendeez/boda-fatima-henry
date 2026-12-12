@@ -15,7 +15,7 @@ What differs from the original, and only this:
   admin page redirects home.
 - **Photo placeholders.** The seven photos the original hotlinked have expired;
   `site/img/*.svg` stand in until the real ones arrive.
-- **Gift link** points to the registry copy at regalos.estudioplavi.com.
+- **Gift link** points to the registry at regalos.bodafatimayhenry.online.
 - **Staging is noindex** (`site/_headers`).
 - **Polish layer** (2026-12 improvement plan): `site/assets/polish.css` and
   `site/assets/polish.js` load after the original files and only restyle and
