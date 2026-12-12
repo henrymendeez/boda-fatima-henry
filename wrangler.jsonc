@@ -6,5 +6,8 @@
   "assets": {
     "directory": "./site",
   },
+  // Pull requests get a preview from Workers Builds (`npx wrangler preview`),
+  // which needs this block, even empty.
+  "previews": {},
   "routes": [{ "pattern": "boda.estudioplavi.com", "custom_domain": true }],
 }
