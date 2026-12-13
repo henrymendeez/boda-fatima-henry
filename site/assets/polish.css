@@ -278,3 +278,76 @@
 /* Olive as small text, and the footer signature, reach 4.5:1. */
 .variant main .text-olive { color: #5c674e; }
 .variant #cierre .text-ebony\/40 { color: rgb(36 34 32 / 0.7); }
+
+/* =====================================================================
+   Round 3 (client showcase, 2026-12-13): Nuestra Historia as a timeline
+   A thread runs down the story, each milestone gets a knot on it, and the
+   photos sit like small prints. Structure and text are unchanged.
+   ===================================================================== */
+#historia > .max-w-4xl { position: relative; }
+#historia > .max-w-4xl::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 9px;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, rgb(112 123 94 / 0.5) 4%, rgb(112 123 94 / 0.5) 96%, transparent);
+  pointer-events: none;
+}
+#historia .rounded-3xl.grid {
+  position: relative;
+  padding: 0 0 0 34px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  row-gap: 1.25rem;
+}
+/* The knot on the thread. */
+#historia .rounded-3xl.grid::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 18px;
+  width: 13px;
+  height: 13px;
+  border: 1.5px solid #707b5e;
+  border-radius: 50%;
+  background: #f6f3ee;
+  box-shadow: 0 0 0 5px #f6f3ee;
+}
+/* The last milestone, the wedding, gets a filled knot. */
+#historia .rounded-3xl.grid.border-2::before { background: #4f5a46; border-color: #4f5a46; }
+
+/* Photos as prints. */
+#historia .story-media { overflow: visible; border-radius: 0; padding: 6px 4px 10px; }
+#historia .story-media > img {
+  padding: 9px 9px 9px;
+  border-radius: 3px !important;
+  background: #fbfaf7;
+  box-shadow: 0 1px 2px rgb(36 34 32 / 0.08), 0 14px 30px -14px rgb(36 34 32 / 0.35) !important;
+  rotate: -1.4deg;
+}
+#historia .rounded-3xl.grid:nth-child(even) .story-media > img { rotate: 1.2deg; }
+#historia .story-media > img + div { right: 1.4rem; bottom: 1.6rem; }
+.has-motion #historia .story-media::after { background: #f6f3ee; }
+
+/* Milestone text: the year reads as a date on the thread. */
+#historia .rounded-3xl.grid h3 { font-size: clamp(1.6rem, 1.3rem + 1vw, 2rem); line-height: 1.1; }
+#historia .rounded-3xl.grid h3 + p { font-size: 0.95rem; }
+
+@media (min-width: 768px) {
+  #historia > .max-w-4xl::before { left: 50%; }
+  #historia .rounded-3xl.grid { padding: 0 !important; column-gap: 5.5rem; }
+  #historia .rounded-3xl.grid::before { left: 50%; top: 50%; translate: -50% -50%; }
+  #historia .story-media { padding: 8px 6px 12px; }
+  /* Text hugs the thread: right-aligned when it sits on the left. */
+  #historia .rounded-3xl.grid > .md\:order-1:not(.story-media) { text-align: right; }
+}
+
+/* Hero: while the cover is the botanical illustration (not a photo), the
+   photo-strength dark scrim gives way to a soft moss one. */
+#bienvenida img[src$=".svg"] + .bg-gradient-to-b {
+  background: linear-gradient(to bottom, rgb(36 34 32 / 0.18), transparent 40%, rgb(30 34 27 / 0.55));
+}
