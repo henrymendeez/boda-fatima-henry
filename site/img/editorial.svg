@@ -1,7 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="900" viewBox="0 0 1800 900">
-<defs><radialGradient id="g" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#EFE9DE"/><stop offset="1" stop-color="#DCD5C9"/></radialGradient></defs>
-<rect width="1800" height="900" fill="url(#g)"/>
-<g transform="translate(900.0 450.0)" fill="none" stroke="#8E9979" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-<rect x="-46" y="-34" width="92" height="64" rx="10"/><path d="M-18 -34l7-12h22l7 12"/><circle cx="0" cy="-2" r="17"/></g>
-<text x="900.0" y="520.0" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="15" letter-spacing="5" fill="#707B5E">FOTO PRÓXIMAMENTE</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="900" viewBox="0 0 1800 900" role="img" aria-label="Ilustración: cerros al atardecer">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9DCC8"/><stop offset=".55" stop-color="#E8CDB2"/><stop offset="1" stop-color="#D9C3AE"/></linearGradient></defs>
+<rect width="1800" height="900" fill="url(#s)"/>
+<circle cx="1220" cy="380" r="120" fill="#F3E3CC"/><circle cx="1220" cy="380" r="170" fill="#F3E3CC" fill-opacity=".35"/>
+<path d="M0 520L180 400L320 470L520 330L700 450L860 360L1040 470L1260 340L1460 450L1640 380L1800 440V900H0Z" fill="#B9B29E"/>
+<path d="M0 600L220 500L420 590L640 470L880 580L1100 500L1320 600L1560 510L1800 590V900H0Z" fill="#8E9979"/>
+<path d="M0 700L260 620L520 700L800 610L1060 690L1340 620L1600 700L1800 650V900H0Z" fill="#707B5E"/>
+<path d="M0 790L300 730L620 800L960 740L1300 800L1620 750L1800 780V900H0Z" fill="#4F5A46"/>
+<path d="M520 250q14-12 28 0q14-12 28 0M600 210q10-9 20 0q10-9 20 0M470 300q8-7 16 0q8-7 16 0" fill="none" stroke="#4F5A46" stroke-width="3" stroke-linecap="round" stroke-opacity=".6"/>
 </svg>

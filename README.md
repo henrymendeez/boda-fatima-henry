@@ -13,8 +13,12 @@ What differs from the original, and only this:
   `site/vendor/supabase-demo.js`: RSVPs and song suggestions show the original
   confirmation (and confetti) but nothing is stored or sent. The private
   admin page redirects home.
-- **Photo placeholders.** The seven photos the original hotlinked have expired;
-  `site/img/*.svg` stand in until the real ones arrive.
+- **Botanical illustrations instead of photos.** The photos the original
+  hotlinked have expired. Until the real ones arrive, each photo spot shows
+  its own line illustration on warm paper (`site/img/*.svg`: hero, editorial
+  and story-1 to story-7). To use a real photo, swap the file at the same path
+  or change the `src`. While the hero is an `.svg`, a lighter moss scrim
+  replaces the dark photo scrim (see `polish.css`).
 - **Gift link** points to the registry at regalos.bodafatimayhenry.online.
 - **Staging is noindex** (`site/_headers`).
 - **Polish layer** (2026-12 improvement plan): `site/assets/polish.css` and
@@ -22,7 +26,9 @@ What differs from the original, and only this:
   animate: readable body copy, 22 px radios, hero names split so nothing
   dangles, full-screen hero on phones, the countdown's finished state, scroll
   reveals, the map loading on tap and small "Demo" notes on the forms. The
-  original script is untouched. Delete both files and their two tags in
+  original script is untouched. Round 3 (client showcase) turns Nuestra
+  Historia into a timeline: a thread with a knot per milestone and the photos
+  as tilted prints. Delete both files and their two tags in
   `index.html` to get the faithful copy back.
 
 ## Run and deploy
